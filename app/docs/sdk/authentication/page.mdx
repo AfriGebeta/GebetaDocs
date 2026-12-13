@@ -67,6 +67,43 @@ In React, pass the same object as the `auth` prop of [`GebetaMaps`](/sdk/react).
 
 Access tokens last about 7 minutes. When an API request (directions, geocoding, navigation) comes back `401`, the SDK uses the refresh token to get a new access token and retries the request once. If the retry also fails, the call throws an `UnauthorizedError`; fetch new tokens from your backend and create the map again.
 
+## REST endpoints
+
+Without the SDK, call the token endpoints yourself from your backend.
+
+```bash
+# Issue an access token and a refresh token
+curl --request POST 'https://mapapi.gebeta.app/api/v1/external/auth' \
+  --header 'Content-Type: application/json' \
+  --data '{ "client_token": "<client_token>", "server_token": "<server_token>" }'
+
+# Refresh an expired access token
+curl --request POST 'https://mapapi.gebeta.app/api/v1/external/auth/refresh' \
+  --header 'Content-Type: application/json' \
+  --data '{ "refresh_token": "<refresh_token>" }'
+
+# Check an access token and see its scopes and subject
+curl --request POST 'https://mapapi.gebeta.app/api/v1/external/auth/verify' \
+  --header 'Content-Type: application/json' \
+  --data '{ "access_token": "<access_token>" }'
+```
+
+Send the access token with each request as `Authorization: Bearer <access_token>`.
+
+## Token scopes
+
+| Scope              | Access                                     |
+| ------------------ | ------------------------------------------ |
+| `DIRECTION`        | Routing and turn-by-turn directions        |
+| `GEOCODING`        | Forward geocoding and search               |
+| `REVERSEGEOCODING` | Reverse geocoding                          |
+| `TILE`             | Tile and map rendering                     |
+| `MATRIX`           | Distance and time matrix                   |
+| `ONM`              | One-to-many routing                        |
+| `TSS`              | Travelling salesperson route optimization  |
+| `MATCHING`         | GPS trace map matching                     |
+| `VRP`              | Vehicle routing problem optimization       |
+
 ## API key
 
 ```javascript

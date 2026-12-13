@@ -11,13 +11,44 @@
       "description": "Gebeta Maps API"
     }
   ],
-  "tags": [],
+  "tags": [
+    {
+      "name": "Routing",
+      "description": "Turn-by-turn directions, one-to-many calculations, distance matrices, TSP optimization, and map matching."
+    },
+    {
+      "name": "VRP",
+      "description": "Vehicle Routing Problem optimization across fleets, depots, and customer demand."
+    },
+    {
+      "name": "Geocoding v2",
+      "description": "Next-generation forward and reverse geocoding with fuzzy matching and proximity biasing."
+    },
+    {
+      "name": "Geocoding v1",
+      "description": "Legacy forward and reverse geocoding endpoints."
+    },
+    {
+      "name": "Place Validation",
+      "description": "Hierarchical address validation and confidence scoring."
+    },
+    {
+      "name": "Authentication & Service Accounts",
+      "description": "Service-to-service token exchange, token refresh, token verification, and service account management."
+    },
+    {
+      "name": "Usage & Reference Data",
+      "description": "Usage telemetry, active bundles, and platform reference data."
+    }
+  ],
   "paths": {
     "/api/route/onm": {
       "get": {
         "summary": "Find Nearest Destination and Compare Routes",
         "description": "Calculates routes from a single origin to multiple destinations, returning travel times, distances, and paths. Helps determine which destination is nearest in terms of actual travel cost.",
-        "tags": ["ONM"],
+        "tags": [
+          "ONM"
+        ],
         "deprecated": false,
         "parameters": [
           {
@@ -170,7 +201,9 @@
       "get": {
         "summary": "Compute Distance and Duration Matrix",
         "description": "Calculates a matrix of travel times and distances between multiple geographic points. This is useful for logistics, delivery optimization, or any application requiring pairwise route calculations between several origins and destinations.",
-        "tags": ["Matrix"],
+        "tags": [
+          "Matrix"
+        ],
         "deprecated": false,
         "parameters": [
           {
@@ -370,7 +403,9 @@
       "post": {
         "summary": "Optimized Trip (VRP)",
         "description": "Solves a capacitated vehicle routing problem (VROOM) for a fleet: multiple depots, multi-dimensional capacity, time windows, skills, priorities, per-vehicle costs, and pickup+delivery shipments. Travel times are straight-line haversine at 56 km/h.",
-        "tags": ["Optimization"],
+        "tags": [
+          "Optimization"
+        ],
         "parameters": [
           {
             "name": "apiKey",
@@ -389,7 +424,10 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["vehicles", "depots"],
+                "required": [
+                  "vehicles",
+                  "depots"
+                ],
                 "properties": {
                   "vehicles": {
                     "type": "array",
@@ -400,7 +438,7 @@
                       "properties": {
                         "name": {
                           "type": "string",
-                          "description": "Label only \u2014 the response identifies vehicles by array index."
+                          "description": "Label only — the response identifies vehicles by array index."
                         },
                         "capacity": {
                           "type": "array",
@@ -477,7 +515,9 @@
                     "minItems": 1,
                     "items": {
                       "type": "object",
-                      "required": ["location"],
+                      "required": [
+                        "location"
+                      ],
                       "properties": {
                         "id": {
                           "type": "string",
@@ -503,7 +543,9 @@
                     "description": "Delivery-only stops. At least one of customers or shipments is required.",
                     "items": {
                       "type": "object",
-                      "required": ["location"],
+                      "required": [
+                        "location"
+                      ],
                       "properties": {
                         "name": {
                           "type": "string",
@@ -569,14 +611,19 @@
                     "description": "Pickup-then-delivery pairs served by the same vehicle. At least one of customers or shipments is required.",
                     "items": {
                       "type": "object",
-                      "required": ["pickup", "delivery"],
+                      "required": [
+                        "pickup",
+                        "delivery"
+                      ],
                       "properties": {
                         "name": {
                           "type": "string"
                         },
                         "pickup": {
                           "type": "object",
-                          "required": ["location"],
+                          "required": [
+                            "location"
+                          ],
                           "properties": {
                             "name": {
                               "type": "string"
@@ -607,7 +654,9 @@
                         },
                         "delivery": {
                           "type": "object",
-                          "required": ["location"],
+                          "required": [
+                            "location"
+                          ],
                           "properties": {
                             "name": {
                               "type": "string"
@@ -673,18 +722,27 @@
                   {
                     "id": "main",
                     "name": "Main depot",
-                    "location": [9.0108, 38.7613]
+                    "location": [
+                      9.0108,
+                      38.7613
+                    ]
                   }
                 ],
                 "customers": [
                   {
                     "name": "cust-1",
-                    "location": [9.02, 38.77],
+                    "location": [
+                      9.02,
+                      38.77
+                    ],
                     "demand": 3
                   },
                   {
                     "name": "cust-2",
-                    "location": [9.035, 38.75],
+                    "location": [
+                      9.035,
+                      38.75
+                    ],
                     "demand": 4
                   }
                 ]
@@ -788,7 +846,7 @@
             "description": "Missing, invalid, or expired API key / token."
           },
           "422": {
-            "description": "Validation error \u2014 includes per-field messages, e.g. unknown depot id."
+            "description": "Validation error — includes per-field messages, e.g. unknown depot id."
           },
           "500": {
             "description": "VROOM solver not configured or returned an error."
@@ -803,12 +861,14 @@
         "summary": "TSS",
         "deprecated": false,
         "description": "Solves a Traveling Salesman Problem (TSP) using the coordinates provided and returns the most optimal visiting order, original order, route geometry, and total distance and time taken. The route starts and ends at the first coordinate.",
-        "tags": ["Optimization"],
+        "tags": [
+          "Optimization"
+        ],
         "parameters": [
           {
             "name": "json",
             "in": "query",
-            "description": "The stops, as `[{lat,lng},{lat,lng},\u2026]`. The first stop is where the round trip starts and ends. Up to 10 stops.",
+            "description": "The stops, as `[{lat,lng},{lat,lng},…]`. The first stop is where the round trip starts and ends. Up to 10 stops.",
             "required": true,
             "example": "[{8.987685259188599,38.764792722654455},{8.9879443,38.7651287},{9.087685259188599,38.764792722654455}]",
             "schema": {
@@ -948,7 +1008,12 @@
                   ],
                   "total_distance": 19.698,
                   "time_taken": 2774.798,
-                  "Direction": [[9.055978, 38.704943]]
+                  "Direction": [
+                    [
+                      9.055978,
+                      38.704943
+                    ]
+                  ]
                 }
               }
             }
@@ -961,7 +1026,9 @@
       "get": {
         "summary": "Get Route Directions",
         "description": "Calculates the best driving route between two points, with optional waypoints, and returns the travel time, total distance and the route as coordinates. With `alternative=t`, other possible routes come back in `alternates`.",
-        "tags": ["Direction"],
+        "tags": [
+          "Direction"
+        ],
         "deprecated": false,
         "parameters": [
           {
@@ -1011,7 +1078,9 @@
             "description": "Set to `t` to also get other possible routes, in `alternates`.",
             "schema": {
               "type": "string",
-              "enum": ["t"]
+              "enum": [
+                "t"
+              ]
             }
           }
         ],
@@ -1078,19 +1147,35 @@
                   "timetaken": 1275.631,
                   "totalDistance": 8895,
                   "direction": [
-                    [9.055978, 38.704943],
-                    [9.056214, 38.704691]
+                    [
+                      9.055978,
+                      38.704943
+                    ],
+                    [
+                      9.056214,
+                      38.704691
+                    ]
                   ],
                   "alternates": [
                     {
                       "timetaken": 1182.037,
                       "totalDistance": 8425,
-                      "direction": [[9.055978, 38.704943]]
+                      "direction": [
+                        [
+                          9.055978,
+                          38.704943
+                        ]
+                      ]
                     },
                     {
                       "timetaken": 1404.338,
                       "totalDistance": 10585,
-                      "direction": [[9.055978, 38.704943]]
+                      "direction": [
+                        [
+                          9.055978,
+                          38.704943
+                        ]
+                      ]
                     }
                   ]
                 }
@@ -1107,7 +1192,9 @@
         "operationId": "findPlace",
         "deprecated": false,
         "description": "Older endpoint. Use `GET /v2/search/geocode` instead. Search for a place by name. The endpoint returns a list of matching places with details such as location (latitude and longitude), city, country, and type (e.g., neighborhood, landmark).",
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "parameters": [
           {
             "name": "name",
@@ -1137,13 +1224,23 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["data", "msg"],
+                  "required": [
+                    "data",
+                    "msg"
+                  ],
                   "properties": {
                     "data": {
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "required": ["city", "country", "lat", "lng", "name", "type"],
+                        "required": [
+                          "city",
+                          "country",
+                          "lat",
+                          "lng",
+                          "name",
+                          "type"
+                        ],
                         "properties": {
                           "city": {
                             "type": "string",
@@ -1224,7 +1321,9 @@
         "operationId": "findPlacesByBound",
         "summary": "Find Places Within Geographic Bounds",
         "deprecated": false,
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "description": "Older endpoint. Use `GET /v2/search/geocode` instead. Retrieves a list of places that match a specified name and are located within a defined geographic bounding box. Useful for limiting results to a specific area on a map.",
         "parameters": [
           {
@@ -1265,7 +1364,9 @@
         "operationId": "filterPlaces",
         "summary": "Filter Places by Location",
         "deprecated": false,
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "description": "Older endpoint. Use `GET /v2/search/geocode` instead. Retrieves a list of places that match a specified name and are located within a specified country and city. This endpoint allows clients to filter places using location-based attributes.",
         "parameters": [
           {
@@ -1307,7 +1408,9 @@
         "operationId": "findOwned",
         "deprecated": false,
         "description": "Retrieve stored addresses from the Gebeta database that match a specific name and type. This endpoint allows users to query places they own or have registered.",
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "parameters": [
           {
             "name": "name",
@@ -1347,7 +1450,10 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["msg", "data"],
+                  "required": [
+                    "msg",
+                    "data"
+                  ],
                   "properties": {
                     "msg": {
                       "type": "string",
@@ -1429,7 +1535,9 @@
         "operationId": "reverseGeocode",
         "deprecated": false,
         "description": "Older endpoint. Use `GET /v2/search/reverse-geocoding` instead. Retrieve place information based on latitude and longitude coordinates. This endpoint returns details such as place name, location, country, city, and type.",
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "parameters": [
           {
             "name": "lat",
@@ -1469,7 +1577,10 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["msg", "data"],
+                  "required": [
+                    "msg",
+                    "data"
+                  ],
                   "properties": {
                     "msg": {
                       "type": "string",
@@ -1480,7 +1591,14 @@
                       "description": "List of places corresponding to the provided coordinates.",
                       "items": {
                         "type": "object",
-                        "required": ["name", "latitude", "longitude", "Country", "City", "type"],
+                        "required": [
+                          "name",
+                          "latitude",
+                          "longitude",
+                          "Country",
+                          "City",
+                          "type"
+                        ],
                         "properties": {
                           "name": {
                             "type": "string",
@@ -1549,7 +1667,9 @@
         "summary": "Owned Reverse Geocoding",
         "description": "Performs reverse geocoding to retrieve nearby locations owned or managed by the service provider, based on geographic coordinates. Supports filtering by place type and level of detail.",
         "deprecated": false,
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "parameters": [
           {
             "name": "lat",
@@ -1631,7 +1751,9 @@
     },
     "/v2/search/geocode": {
       "get": {
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "summary": "Forward geocoding",
         "security": [],
         "description": "Search for a place by name or address and get its coordinates and address.",
@@ -1819,7 +1941,9 @@
     },
     "/v2/search/reverse-geocoding": {
       "get": {
-        "tags": ["Places"],
+        "tags": [
+          "Places"
+        ],
         "summary": "Reverse geocoding",
         "security": [],
         "description": "Send coordinates and get the places at that point, nearest first.",
@@ -1972,7 +2096,9 @@
     },
     "/api/route/matching": {
       "get": {
-        "tags": ["Matching"],
+        "tags": [
+          "Matching"
+        ],
         "summary": "Map matching",
         "security": [],
         "description": "Snap a GPS trace to the roads it was driven on. The trace goes in a JSON body on a GET request, so browsers and fetch can't call it; use a server, script or cURL.",
@@ -1993,14 +2119,20 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["path"],
+                "required": [
+                  "path"
+                ],
                 "properties": {
                   "path": {
                     "type": "array",
                     "minItems": 2,
                     "items": {
                       "type": "object",
-                      "required": ["lat", "lon", "timestamp"],
+                      "required": [
+                        "lat",
+                        "lon",
+                        "timestamp"
+                      ],
                       "properties": {
                         "lat": {
                           "type": "number"
@@ -2100,10 +2232,460 @@
           }
         }
       }
+    },
+    "/api/v1/place/validation": {
+      "post": {
+        "tags": [
+          "Place Validation"
+        ],
+        "summary": "Validate Hierarchical Address",
+        "description": "Verifies geographical consistency of address hierarchy (country, province, borough, woreda) and returns confidence scores.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "country": {
+                    "type": "string",
+                    "example": "Ethiopia"
+                  },
+                  "province": {
+                    "type": "string",
+                    "example": "Addis Ababa"
+                  },
+                  "county": {
+                    "type": "string",
+                    "example": "Addis Ababa"
+                  },
+                  "municipality": {
+                    "type": "string",
+                    "example": "Addis Ababa"
+                  },
+                  "borough": {
+                    "type": "string",
+                    "example": "Bole"
+                  },
+                  "district": {
+                    "type": "string",
+                    "example": "woreda 14"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validation results with confidence levels",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "valid": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "levels": {
+                      "type": "object",
+                      "properties": {
+                        "country": {
+                          "type": "object"
+                        },
+                        "province": {
+                          "type": "object"
+                        },
+                        "borough": {
+                          "type": "object"
+                        },
+                        "district": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/external/auth": {
+      "post": {
+        "tags": [
+          "Authentication & Service Accounts"
+        ],
+        "summary": "Exchange Client and Server Tokens for Access Token",
+        "description": "Exchanges a Service Account Client Token and Server Token pair for short-lived JWT access and refresh tokens.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "client_token",
+                  "server_token"
+                ],
+                "properties": {
+                  "client_token": {
+                    "type": "string",
+                    "example": "client_token_here"
+                  },
+                  "server_token": {
+                    "type": "string",
+                    "example": "server_token_here"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Access and refresh token pair",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "accessToken": {
+                          "type": "string"
+                        },
+                        "refreshToken": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/external/auth/refresh": {
+      "post": {
+        "tags": [
+          "Authentication & Service Accounts"
+        ],
+        "summary": "Refresh Access Token",
+        "description": "Generates a new short-lived access token using a valid refresh token.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "refresh_token"
+                ],
+                "properties": {
+                  "refresh_token": {
+                    "type": "string",
+                    "example": "refresh_token_here"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New access and refresh token pair",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "accessToken": {
+                          "type": "string"
+                        },
+                        "refreshToken": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/external/auth/verify": {
+      "post": {
+        "tags": [
+          "Authentication & Service Accounts"
+        ],
+        "summary": "Verify Access Token",
+        "description": "Validates an access token and returns its claims and granted scopes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "access_token"
+                ],
+                "properties": {
+                  "access_token": {
+                    "type": "string",
+                    "example": "access_token_here"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token verification details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "audience": {
+                          "type": "string"
+                        },
+                        "subject": {
+                          "type": "string"
+                        },
+                        "scope": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/service-accounts": {
+      "post": {
+        "tags": [
+          "Authentication & Service Accounts"
+        ],
+        "summary": "Create Service Account",
+        "description": "Creates a new Service Account associated with a platform (WEB, ANDROID, IOS, DESKTOP) and permitted scopes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "platform",
+                  "scopes"
+                ],
+                "properties": {
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "WEB",
+                      "ANDROID",
+                      "IOS",
+                      "DESKTOP"
+                    ],
+                    "example": "WEB"
+                  },
+                  "isAdmin": {
+                    "type": "boolean",
+                    "example": false
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Mobile Delivery App Backend"
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "DIRECTION",
+                      "GEOCODING",
+                      "REVERSEGEOCODING",
+                      "TILE"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created service account credentials"
+          }
+        }
+      }
+    },
+    "/api/v1/service-accounts/org/{orgId}": {
+      "get": {
+        "tags": [
+          "Authentication & Service Accounts"
+        ],
+        "summary": "List Organization Service Accounts",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of service accounts"
+          }
+        }
+      }
+    },
+    "/api/v1/service-accounts/{id}": {
+      "delete": {
+        "tags": [
+          "Authentication & Service Accounts"
+        ],
+        "summary": "Revoke Service Account",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revocation status"
+          }
+        }
+      }
+    },
+    "/api/v1/reference-data": {
+      "get": {
+        "tags": [
+          "Usage & Reference Data"
+        ],
+        "summary": "Get Available API Scopes & Reference Data",
+        "description": "Returns platform-wide scope definitions and configuration catalogs.",
+        "responses": {
+          "200": {
+            "description": "Reference data catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "scopes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usage/matrix": {
+      "get": {
+        "tags": [
+          "Usage & Reference Data"
+        ],
+        "summary": "Get API Usage Telemetry",
+        "description": "Retrieves recent call count and quota consumption metrics.",
+        "responses": {
+          "200": {
+            "description": "Usage metrics"
+          }
+        }
+      }
+    },
+    "/api/usage/active-bundles": {
+      "get": {
+        "tags": [
+          "Usage & Reference Data"
+        ],
+        "summary": "Get Active Credit Bundles",
+        "description": "Returns current active subscription packages, included features, call caps, and expiration timestamps.",
+        "responses": {
+          "200": {
+            "description": "Active bundles details"
+          }
+        }
+      }
     }
   },
   "components": {
-    "schemas": {},
-    "securitySchemes": {}
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "integer",
+                "example": 401
+              },
+              "code": {
+                "type": "string",
+                "example": "A_ERR00004"
+              },
+              "message": {
+                "type": "string",
+                "example": "Invalid access token!"
+              },
+              "additional": {
+                "type": "object",
+                "nullable": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "apiKey",
+        "description": "API Key passed as a query parameter"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT Access Token passed as Authorization: Bearer <token>"
+      }
+    }
   }
 }
